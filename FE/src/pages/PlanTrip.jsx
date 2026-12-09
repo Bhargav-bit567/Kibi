@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { get, post } from '../api';
 import { useAuth } from '../context/AuthContext';
+import { readPreferences } from '../utils/preferences';
 
 export default function PlanTrip() {
   const { user } = useAuth();
@@ -15,6 +16,7 @@ export default function PlanTrip() {
     budget: '',
     travelStyle: 'solo',
     travelers: 1,
+    interests: '',
     notes: ''
   });
   const [error, setError] = useState('');
@@ -31,6 +33,17 @@ export default function PlanTrip() {
     })();
   }, []);
 
+  useEffect(() => {
+    const prefs = readPreferences(user?.id);
+    if (!prefs) return;
+    setForm((f) => ({
+      ...f,
+      travelStyle: prefs.travelStyle || f.travelStyle,
+      interests: Array.isArray(prefs.interests) ? prefs.interests.join(', ') : f.interests,
+      budget: prefs.budgetValue ? String(prefs.budgetValue) : f.budget
+    }));
+  }, [user?.id]);
+
   function onChange(e) {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
@@ -45,9 +58,17 @@ export default function PlanTrip() {
     setSubmitting(true);
     try {
       const payload = {
-        ...form,
+        destination: form.destination,
+        startDate: form.startDate,
+        endDate: form.endDate,
         budget: form.budget === '' ? null : Number(form.budget),
         travelers: Number(form.travelers) || 1,
+        travelStyle: form.travelStyle,
+        interests: form.interests
+          .split(',')
+          .map((x) => x.trim())
+          .filter(Boolean),
+        notes: form.notes,
         userId: user?.id || null
       };
       const trip = await post('/trips', payload);
@@ -110,6 +131,11 @@ export default function PlanTrip() {
             <option value="adventure">Adventure</option>
             <option value="relaxed">Relaxed</option>
           </select>
+        </label>
+
+        <label className="field">
+          <span>Interests (comma separated)</span>
+          <input className="input" name="interests" value={form.interests} onChange={onChange} placeholder="beach, food, culture" />
         </label>
 
         <label className="field">

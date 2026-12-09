@@ -21,7 +21,7 @@ export default function Signup() {
     setSubmitting(true);
     try {
       await signup(form.name, form.email, form.password);
-      navigate('/dashboard', { replace: true });
+      navigate('/onboarding', { replace: true });
     } catch (err) {
       setError(err.message || 'Signup failed.');
     } finally {

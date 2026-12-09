@@ -20,9 +20,10 @@ function create(data) {
     tripId: data.tripId || null,
     name: data.name || 'Saved itinerary',
     destination: data.destination || '',
-    days: data.days || [],
+    days: Array.isArray(data.days) ? data.days : [],
+    budget: data.budget ?? data.meta?.budget ?? null,
     meta: data.meta || {},
-    savedAt: new Date().toISOString()
+    savedAt: data.savedAt || new Date().toISOString()
   };
   db.savedItineraries.unshift(item);
   saveDb(db);

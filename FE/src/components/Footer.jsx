@@ -14,7 +14,9 @@ export default function Footer() {
         <div className="footer-links">
           <Link to="/discover">Discover</Link>
           <Link to="/plan">Plan a trip</Link>
+          <Link to="/about">About</Link>
           <Link to="/my-trips">My trips</Link>
+          <Link to="/saved">Saved</Link>
         </div>
         <p className="muted small footer-copy">&copy; {new Date().getFullYear()} Kibi. Built for the journey.</p>
       </div>

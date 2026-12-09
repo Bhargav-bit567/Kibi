@@ -1,6 +1,10 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+function navClass({ isActive }) {
+  return isActive ? 'nav-link active' : 'nav-link';
+}
+
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
@@ -18,11 +22,12 @@ export default function Navbar() {
           <span className="brand-name">kibi</span>
         </Link>
         <nav className="nav-links">
-          <NavLink to="/discover" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>Discover</NavLink>
-          <NavLink to="/plan" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>Plan a trip</NavLink>
-          {isAuthenticated && (
-            <NavLink to="/my-trips" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>My trips</NavLink>
-          )}
+          <NavLink to="/discover" className={navClass}>Discover</NavLink>
+          <NavLink to="/plan" className={navClass}>Plan a trip</NavLink>
+          {isAuthenticated && <NavLink to="/my-trips" className={navClass}>My trips</NavLink>}
+          {isAuthenticated && <NavLink to="/saved" className={navClass}>Saved</NavLink>}
+          <NavLink to="/about" className={navClass}>About</NavLink>
+          {isAuthenticated && user?.role === 'admin' && <NavLink to="/admin" className={navClass}>Admin</NavLink>}
         </nav>
         <div className="nav-actions">
           {isAuthenticated ? (

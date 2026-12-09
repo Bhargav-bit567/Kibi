@@ -45,7 +45,10 @@ export default function Discover() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return destinations.filter((d) => {
-      const matchQ = !q || d.name.toLowerCase().includes(q) || (d.country || '').toLowerCase().includes(q) || (d.description || '').toLowerCase().includes(q);
+      const name = d.name || '';
+      const country = d.country || '';
+      const description = d.description || '';
+      const matchQ = !q || name.toLowerCase().includes(q) || country.toLowerCase().includes(q) || description.toLowerCase().includes(q);
       const matchTag = activeTag === 'all' || (d.tags || []).includes(activeTag);
       return matchQ && matchTag;
     });
@@ -86,7 +89,7 @@ export default function Discover() {
             <article className="card dest-card" key={d.id}>
               <div className="dest-img-wrap">
                 <img src={d.image} alt={d.name} className="dest-img" loading="lazy" />
-                {d.rating && <span className="dest-rating">★ {d.rating}</span>}
+                {d.rating && <span className="dest-rating">Rating {d.rating}</span>}
               </div>
               <div className="dest-body">
                 <div className="dest-top">

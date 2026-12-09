@@ -9,6 +9,11 @@ function formatDate(d) {
   catch { return d; }
 }
 
+function formatMoney(value) {
+  if (value === null || value === undefined || value === '') return null;
+  return `INR ${Number(value).toLocaleString('en-IN')}`;
+}
+
 export default function MyTrips() {
   const { user } = useAuth();
   const [trips, setTrips] = useState([]);
@@ -48,7 +53,10 @@ export default function MyTrips() {
           <h1>Your saved plans.</h1>
           <p className="muted">All your trips in one place. Pick one up or start fresh.</p>
         </div>
-        <Link to="/plan" className="btn btn-primary">+ Plan a trip</Link>
+        <div className="row-gap">
+          <Link to="/saved" className="btn btn-outline">Saved itineraries</Link>
+          <Link to="/plan" className="btn btn-primary">+ Plan a trip</Link>
+        </div>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -67,12 +75,13 @@ export default function MyTrips() {
               <div className="trip-card-main">
                 <div className="trip-dest">{t.destination}</div>
                 <div className="muted small">
-                  {formatDate(t.startDate)} - {formatDate(t.endDate)} · {t.travelStyle || 'trip'}
-                  {t.budget ? ` · ₹${Number(t.budget).toLocaleString('en-IN')}` : ''}
+                  {formatDate(t.startDate)} - {formatDate(t.endDate)} - {t.travelStyle || 'trip'}
+                  {t.budget ? ` - ${formatMoney(t.budget)}` : ''}
                 </div>
                 {t.notes && <div className="muted small trip-notes">{t.notes}</div>}
               </div>
               <div className="trip-card-actions">
+                <Link to={`/trips/${t.id}`} className="btn btn-ghost btn-sm">Details</Link>
                 <Link to={`/itinerary/${t.id}`} className="btn btn-outline btn-sm">View</Link>
                 <button className="btn btn-danger btn-sm" onClick={() => handleDelete(t.id)}>Delete</button>
               </div>

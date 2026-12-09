@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 const highlights = [
   { title: 'Discover places', text: 'Browse curated destinations with the vibe, highlights, and timing at a glance.', to: '/discover' },
   { title: 'Plan in minutes', text: 'Pick dates, budget, and travel style. Kibi shapes a trip around you.', to: '/plan' },
-  { title: 'Keep it together', text: 'Your itineraries live in one place so you can tweak and go.', to: '/my-trips' }
+  { title: 'Keep it together', text: 'Your itineraries and saved plans live in one place so you can tweak and go.', to: '/saved' }
 ];
 
 export default function Home() {
@@ -19,6 +19,7 @@ export default function Home() {
           <div className="hero-actions">
             <Link to="/plan" className="btn btn-primary">Plan a trip</Link>
             <Link to="/discover" className="btn btn-outline">Explore destinations</Link>
+            <Link to="/about" className="btn btn-ghost">About Kibi</Link>
           </div>
           <div className="hero-stats">
             <div className="stat"><span className="stat-num">50+</span><span className="stat-label">Destinations</span></div>
@@ -30,7 +31,7 @@ export default function Home() {
           <div className="hero-sun" />
           <div className="hero-card-float">
             <div className="float-dest">Goa, India</div>
-            <div className="float-meta">5 days · Beach & chill</div>
+            <div className="float-meta">5 days - Beach and chill</div>
           </div>
         </div>
       </section>
@@ -44,7 +45,7 @@ export default function Home() {
           <div className="grid-3">
             {highlights.map((h) => (
               <Link to={h.to} className="card feature-card" key={h.title}>
-                <div className="feature-icon">✦</div>
+                <div className="feature-icon">K</div>
                 <h3>{h.title}</h3>
                 <p className="muted">{h.text}</p>
                 <span className="card-link">Explore &rarr;</span>
@@ -61,7 +62,11 @@ export default function Home() {
             <h2>Your next trip starts with one idea.</h2>
             <p className="muted">Tell Kibi where you want to go. We'll handle the shape of the journey.</p>
           </div>
-          <Link to="/plan" className="btn btn-primary">Start planning</Link>
+          <div className="row-gap">
+            <Link to="/plan" className="btn btn-primary">Start planning</Link>
+            <Link to="/discover" className="btn btn-outline">Browse places</Link>
+            <Link to="/about" className="btn btn-ghost">Our story</Link>
+          </div>
         </div>
       </section>
     </div>

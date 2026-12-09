@@ -25,7 +25,7 @@ Repo: https://github.com/Bhargav-bit567/Kibi.git (branch: `bhargav`)
 
 ### FE
 - [x] Scaffold React (Vite) app in `FE/`
-- [x] Implement core pages: Home, Discover, Plan Trip, Itinerary, My Trips, Login/Signup, Dashboard
+- [x] Implement core pages: Home, Discover, Plan Trip, Itinerary, My Trips, Login/Signup, Dashboard, Onboarding, Saved Itineraries, Trip Details, Admin, About (parity with CE1)
 - [x] Connect to backend API (configurable base URL via `VITE_API_URL`)
 - [x] Ensure build passes and core flows work (`npm run build` passed)
 
@@ -41,3 +41,8 @@ Repo: https://github.com/Bhargav-bit567/Kibi.git (branch: `bhargav`)
 - Original app used localStorage; CE1 now also includes a backend API for data storage (`CE1/backend`).
 - CE2 provides the full MVC backend API. FE connects to CE2 API (`VITE_API_URL`, default `http://localhost:4000/api`).
 - `node_modules/` and runtime `db.json`/`dist/` are gitignored.
+
+### FE parity (update)
+- [x] Added missing pages/features to match CE1 flows (onboarding, saved itineraries, trip details/join requests, admin, about)
+- [x] FE build verified after parity upgrade
+
