@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -21,6 +22,11 @@ const SHELLLESS = ['/', '/login', '/signup', '/onboarding', '/admin'];
 export default function App() {
   const location = useLocation();
   const hideShell = SHELLLESS.includes(location.pathname);
+
+  useEffect(() => {
+    document.body.classList.add('page-transition-ready');
+    requestAnimationFrame(() => document.body.classList.add('page-loaded'));
+  }, []);
 
   return (
     <div className="app-shell flex flex-col min-h-screen">
