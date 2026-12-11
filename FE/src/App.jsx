@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -16,11 +16,16 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 
+const SHELLLESS = ['/', '/login', '/signup', '/onboarding', '/admin'];
+
 export default function App() {
+  const location = useLocation();
+  const hideShell = SHELLLESS.includes(location.pathname);
+
   return (
-    <div className="app-shell">
-      <Navbar />
-      <main className="main-content">
+    <div className="app-shell flex flex-col min-h-screen">
+      {!hideShell && <Navbar />}
+      <main className="main-content flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/discover" element={<Discover />} />
@@ -35,10 +40,19 @@ export default function App() {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="*" element={<div className="container page-pad"><h2>Page not found</h2><p className="muted">The page you requested does not exist.</p></div>} />
+          <Route
+            path="*"
+            element={(
+              <div className="max-w-3xl mx-auto px-6 py-24 text-center">
+                <p className="text-brand-blue font-semibold text-xs uppercase tracking-wider mb-2">404</p>
+                <h2 className="text-3xl font-bold text-slate-900 mb-3">Page not found</h2>
+                <p className="text-slate-500">The page you requested does not exist.</p>
+              </div>
+            )}
+          />
         </Routes>
       </main>
-      <Footer />
+      {!hideShell && <Footer />}
     </div>
   );
 }

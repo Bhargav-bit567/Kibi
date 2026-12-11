@@ -1,16 +1,47 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kibi - Travel Planner</title>
-    <meta name="description" content="Kibi helps you discover destinations, plan trips, and build itineraries." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kibi - AI-powered personalized travel planning. Discover destinations, create itineraries, find compatible travel companions.">
+  <title>Kibi - AI Travel Planner</title>
+  <script>
+    tailwind = window.tailwind || {};
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { blue: '#5C9CE6', dark: '#0A1B29', light: '#F8F9FA' },
+            charcoal: '#0F1419', cream: '#F7F5F0', sage: '#6B8E6E', sand: '#C4B8A5',
+            'text-main': '#2D2D2D', 'text-secondary': '#6B6B6B', 'text-muted': '#9A9A9A',
+          },
+          fontFamily: {
+            sans: ['Inter','sans-serif'], script: ['Caveat','cursive'], heading: ['Outfit','sans-serif'],
+          },
+          boxShadow: { soft: '0 4px 24px rgba(0,0,0,0.05)', card: '0 8px 30px rgba(0,0,0,0.08)' }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    body { background-color:#F8FAFC; color:#1E293B; overflow-x:hidden; }
+    .hero-bg { background-image:url('/hero.png'); background-size:cover; background-position:center bottom; background-repeat:no-repeat; position:relative; }
+    .hero-bg::before { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,20,40,.25) 0%,rgba(0,0,0,0) 35%,rgba(248,250,252,0) 80%,rgba(248,250,252,1) 100%); z-index:1; }
+    .glass-nav { background:rgba(255,255,255,.25); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.4); }
+    .glass-badge { background:rgba(255,255,255,.2); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.35); }
+    .itinerary-preview-bg { background:linear-gradient(135deg,rgba(20,30,48,.82) 0%,rgba(36,59,85,.82) 100%),url('https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
