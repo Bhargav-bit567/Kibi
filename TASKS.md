@@ -46,3 +46,25 @@ Repo: https://github.com/Bhargav-bit567/Kibi.git (branch: `bhargav`)
 - [x] Added missing pages/features to match CE1 flows (onboarding, saved itineraries, trip details/join requests, admin, about)
 - [x] FE build verified after parity upgrade
 
+### FE visual parity restyle (session 2)
+**Completed:**
+- [x] **PlanTrip** - 2-column layout (left: form fields, right: travel style + interests chips with icons)
+- [x] **MyTrips** - Card grid layout with trip images, status badges (Upcoming/Completed), date ranges, tags
+- [x] **Dashboard** - Hero profile card (overlapping avatar + stats), quick actions sidebar, recent trips preview
+- [x] **SavedItineraries** - Card grid with day preview, delete buttons
+
+**Remaining (priority order):**
+- [ ] **Itinerary** - Tabs (Overview/Itinerary/Accommodations), day-by-day plan with expandable sections
+- [ ] **TripDetails** - Trip management, join requests
+- [ ] **Itinerary Tabs & Sections** - Full parity with CE1 itinerary tab system
+- [ ] **Onboarding, About, Footer** - Styling if time permits
+- [ ] **Admin** - Admin dashboard styling
+
+**Key CSS/Design:**
+- Tailwind classes aligned to CE1 Kibi theme (primary, secondary, error colors, font families)
+- Material Symbols icons consistently used
+- Glass-panel effect for cards + backdrop blur
+- Status badges, chips with active states
+- Responsive grid layouts (1 col mobile → 2-3 cols tablet/desktop)
+- All FE builds passing
+
