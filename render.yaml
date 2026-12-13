@@ -1,4 +1,23 @@
 services:
+  # CE2 — MVC Backend API
+  - type: web
+    name: kibi-ce2
+    runtime: node
+    rootDir: CE2
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DATA_FILE
+        value: ./data/db.json
+      - key: CORS_ORIGIN
+        value: "*"
+
+  # FE — React Static Site
   - type: web
     name: kibi-fe
     runtime: static
@@ -8,7 +27,7 @@ services:
     pullRequestPreviewsEnabled: false
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://kibi-ce2.onrender.com/api
     headers:
       - path: /*
         name: Cache-Control
