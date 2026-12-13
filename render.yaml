@@ -15,7 +15,7 @@ services:
       - key: DATA_FILE
         value: ./data/db.json
       - key: CORS_ORIGIN
-        value: "*"
+        value: "https://kibi-fe-uy5g.onrender.com"
 
   # FE — React Static Site
   - type: web

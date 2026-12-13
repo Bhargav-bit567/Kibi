@@ -7,7 +7,10 @@ This repository is organized for evaluation into three folders as required:
 ## 🚀 Live Demo
 
 **React Frontend (FE) deployed on Render:**
-👉 [https://kibi-fe.onrender.com](https://kibi-fe.onrender.com)
+👉 [https://kibi-fe-uy5g.onrender.com](https://kibi-fe-uy5g.onrender.com)
+
+**CE2 Backend API:**
+👉 [https://kibi-ce2.onrender.com/api/health](https://kibi-ce2.onrender.com/api/health)
 
 ---
 
