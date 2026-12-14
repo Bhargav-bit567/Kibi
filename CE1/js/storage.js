@@ -1,6 +1,7 @@
 /* ============================================
    Kibi — LocalStorage API
    Single source of truth for all data operations
+   Version: CE1
    ============================================ */
 
 const STORAGE_KEYS = {
