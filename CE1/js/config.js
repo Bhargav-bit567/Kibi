@@ -22,4 +22,5 @@ function loadKibiConfig() {
 }
 
 // Expose the promise so other scripts can wait for config before using OAuth
+// Usage: await window.KIBI_CONFIG_READY
 window.KIBI_CONFIG_READY = loadKibiConfig();
